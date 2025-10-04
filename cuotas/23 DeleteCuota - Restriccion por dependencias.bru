@@ -1,0 +1,21 @@
+meta { name: 23) DeleteCuota - Restricción por dependencias (pagos)  type: http  seq: 23 }
+
+delete { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/{{idConPagos}}  auth: inherit }
+
+headers { Accept: application/json }
+
+tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Eliminar cuota con dependencias
+  **Endpoint:** `DELETE /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** No se permite eliminar cuotas con pagos asociados.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `N/A`
+  **Estructura body (salida):** `{message:"string"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

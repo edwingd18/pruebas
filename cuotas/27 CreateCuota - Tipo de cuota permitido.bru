@@ -1,0 +1,22 @@
+meta { name: 27) CreateCuota - Tipo de cuota permitido  type: http  seq: 27 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Tipo OK", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests { test('Status 200/201', () => { expect([200,201]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Tipo de cuota permitido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Acepta valores permitidos (Ordinaria/Extraordinaria/Única).
+  **Respuesta esperada:** 200/201.
+  **Estructura body (entrada):** `{..., tipoCuota:"Ordinaria"}`
+  **Estructura body (salida):** `{id:uuid, ...}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

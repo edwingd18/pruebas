@@ -1,0 +1,22 @@
+meta { name: 28) CreateCuota - Tipo de cuota NO permitido  type: http  seq: 28 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Tipo No Permitido", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Especial", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Tipo de cuota no permitido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza valores fuera del dominio de `tipoCuota`.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{..., tipoCuota:"Especial"}`
+  **Estructura body (salida):** `{message:"string", field:"tipoCuota"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

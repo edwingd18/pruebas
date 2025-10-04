@@ -1,0 +1,24 @@
+meta { name: 25) GetCuota - Detalle por id  type: http  seq: 25 }
+
+get { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/{{idCuota}}  auth: inherit }
+
+headers { Accept: application/json }
+
+tests {
+  test('Status 200', () => { expect([200]).to.include(res.status); });
+  test('Objeto cuota', () => { expect(res.body).to.be.an('object'); expect(res.body).to.have.any.keys('id','nombre'); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Consultar detalle de cuota
+  **Endpoint:** `GET /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Retorna una cuota específica.
+  **Respuesta esperada:** 200 con objeto.
+  **Estructura body (entrada):** `N/A`
+  **Estructura body (salida):** `{id, nombre, monto, ...}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

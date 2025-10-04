@@ -1,0 +1,22 @@
+meta { name: 15) CreateCuota - Aplica a 'Todos' (válido)  type: http  seq: 15 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Todos", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests { test('Status 200/201', () => { expect([200,201]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Aplica a 'Todos'
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Acepta alcance global.
+  **Respuesta esperada:** 200/201.
+  **Estructura body (entrada):** `{..., aplicaA:"Todos"}`
+  **Estructura body (salida):** `{id:uuid, ...}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

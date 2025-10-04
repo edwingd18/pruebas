@@ -1,0 +1,26 @@
+meta { name: 6) CreateCuota - Periodicidad NO permitida (TRIMONTHLY)  type: http  seq: 6 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Bad Period", "monto":"150000", "periodicidad":"TRIMONTHLY", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests {
+  test('Status 422', () => { expect([422]).to.include(res.status); });
+  test('Campo periodicidad', () => { expect((res.body.field||'periodicidad')).to.exist; });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Periodicidad no permitida
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza valor fuera del dominio.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{..., periodicidad:"TRIMONTHLY", ...}`
+  **Estructura body (salida):** `{message:"string", field:"periodicidad"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

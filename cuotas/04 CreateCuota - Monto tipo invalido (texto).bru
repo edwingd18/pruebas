@@ -1,0 +1,26 @@
+meta { name: 4) CreateCuota - Monto tipo inválido (texto)  type: http  seq: 4 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Test Monto Texto", "monto":"quince mil", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests {
+  test('Status 400', () => { expect([400]).to.include(res.status); });
+  test('Mensaje presente', () => { expect(res.body).to.have.property('message'); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Crear cuota con monto de tipo inválido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza monto no numérico.
+  **Respuesta esperada:** 400 Bad Request.
+  **Estructura body (entrada):** `{..., monto:"quince mil", ...}`
+  **Estructura body (salida):** `{message:"string", field:"monto"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

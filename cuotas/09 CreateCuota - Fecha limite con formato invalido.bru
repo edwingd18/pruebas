@@ -1,0 +1,26 @@
+meta { name: 9) CreateCuota - Fecha límite con formato inválido  type: http  seq: 9 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Fecha Mala", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025/12/31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests {
+  test('Status 400', () => { expect([400]).to.include(res.status); });
+  test('Campo fecha', () => { expect(res.body).to.have.property('message'); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Fecha límite con formato inválido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Usa `/` en lugar de `-`.
+  **Respuesta esperada:** 400 Bad Request con mensaje de formato.
+  **Estructura body (entrada):** `{..., fechaLimitePago:"2025/12/31"}`
+  **Estructura body (salida):** `{message:"string", field:"fechaLimitePago"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

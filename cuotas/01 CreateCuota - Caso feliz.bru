@@ -1,0 +1,49 @@
+meta {
+  name: 1) CreateCuota - Caso feliz
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas
+  body: json
+  auth: inherit
+}
+
+headers {
+  Content-Type: application/json
+  Accept: application/json
+}
+
+body:json {
+  "nombre": "Cuota Mensual",
+  "monto": "150000",
+  "periodicidad": "Mensual",
+  "tipoCuota": "Ordinaria",
+  "fechaLimitePago": "2025-12-31",
+  "medioPago": "Transferencia",
+  "aplicaA": "Todos"
+}
+
+tests {
+  test('Status 200/201', () => {
+    expect([200,201]).to.include(res.status);
+  });
+  test('Tiene id', () => {
+    if ([200,201].includes(res.status)) expect(res.body).to.have.any.keys('id','cuota','data');
+  });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Crear cuota (caso feliz)
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Crear cuota con datos válidos.
+  **Respuesta esperada:** 200/201 con objeto creado (id y datos).
+  **Estructura body (entrada):** `{nombre:string, monto:string-numérica, periodicidad:string, tipoCuota:string, fechaLimitePago:YYYY-MM-DD, medioPago:string, aplicaA:string}`
+  **Estructura body (salida):** `{id:uuid, ...}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

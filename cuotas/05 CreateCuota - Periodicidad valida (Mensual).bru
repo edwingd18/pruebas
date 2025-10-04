@@ -1,0 +1,25 @@
+meta { name: 5) CreateCuota - Periodicidad válida (Mensual)  type: http  seq: 5 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota OK Periodicidad", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests {
+  test('Status 200/201', () => { expect([200,201]).to.include(res.status); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Periodicidad válida (Mensual)
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Acepta periodicidad de dominio permitido.
+  **Respuesta esperada:** 200/201.
+  **Estructura body (entrada):** `{..., periodicidad:"Mensual", ...}`
+  **Estructura body (salida):** `{id:uuid, ...}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

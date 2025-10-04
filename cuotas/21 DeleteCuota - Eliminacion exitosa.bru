@@ -1,0 +1,21 @@
+meta { name: 21) DeleteCuota - Eliminación exitosa  type: http  seq: 21 }
+
+delete { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/{{idCuota}}  auth: inherit }
+
+headers { Accept: application/json }
+
+tests { test('Status 204/200', () => { expect([204,200]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Eliminar cuota (éxito)
+  **Endpoint:** `DELETE /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Elimina cuota existente.
+  **Respuesta esperada:** 204 No Content (o 200 con confirmación).
+  **Estructura body (entrada):** `N/A`
+  **Estructura body (salida):** `{}` o `{message}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

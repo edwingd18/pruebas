@@ -1,0 +1,25 @@
+meta { name: 7) CreateCuota - Periodicidad tipo inválido (numérico)  type: http  seq: 7 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Bad Period Type", "monto":"150000", "periodicidad": 1, "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests {
+  test('Status 400', () => { expect([400]).to.include(res.status); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Periodicidad con tipo inválido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza tipo no string.
+  **Respuesta esperada:** 400 Bad Request.
+  **Estructura body (entrada):** `{..., periodicidad:1, ...}`
+  **Estructura body (salida):** `{message:"string", field:"periodicidad"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

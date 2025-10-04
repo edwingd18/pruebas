@@ -1,0 +1,43 @@
+meta {
+  name: 3) CreateCuota - Monto igual a 0
+  type: http
+  seq: 3
+}
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json {
+  {
+    "nombre": "Test Monto Cero",
+    "monto": "0",
+    "periodicidad": "Mensual",
+    "tipoCuota": "Ordinaria",
+    "fechaLimitePago": "2025-12-31",
+    "medioPago": "Transferencia",
+    "aplicaA": "Todos"
+  }
+}
+
+tests {
+  test('Status 422', () => { expect([422]).to.include(res.status); });
+  test('Error menciona monto/cero', () => {
+    const m = (res.body.message||'').toLowerCase();
+    expect(m.includes('monto')||m.includes('cero')||m.includes('zero')).to.be.true;
+  });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Crear cuota con monto igual a cero
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Valida rechazo de `monto = 0`.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{..., monto:"0", ...}`
+  **Estructura body (salida):** `{message:"string", field:"monto"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

@@ -1,0 +1,22 @@
+meta { name: 10) CreateCuota - Nombre vacío  type: http  seq: 10 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"   ", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+
+tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Nombre vacío
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza nombre vacío/sólo espacios.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{nombre:"   ", ...}`
+  **Estructura body (salida):** `{message:"string", field:"nombre"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

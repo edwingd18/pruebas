@@ -1,0 +1,45 @@
+meta {
+  name: 2) CreateCuota - Monto negativo
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas
+  body: json
+  auth: inherit
+}
+
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json {
+  "nombre": "Test Cuota Monto Negativo",
+  "monto": "-150000",
+  "periodicidad": "Mensual",
+  "tipoCuota": "Ordinaria",
+  "fechaLimitePago": "2025-12-31",
+  "medioPago": "Transferencia",
+  "aplicaA": "Todos"
+}
+
+tests {
+  test('Status 422', () => { expect([422]).to.include(res.status); });
+  test('Mensaje de error presente', () => {
+    expect(res.body).to.be.an('object'); expect(res.body).to.have.property('message');
+  });
+  test('No se creó id', () => { expect(res.body).to.not.have.property('id'); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Crear cuota con monto negativo
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Valida que el sistema rechace monto negativo.
+  **Respuesta esperada:** 422 Unprocessable Entity con mensaje de valor positivo requerido.
+  **Estructura body (entrada):** `{nombre, monto:"-150000", periodicidad, tipoCuota, fechaLimitePago, medioPago, aplicaA}`
+  **Estructura body (salida):** `{message:"string", field:"monto"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

@@ -1,0 +1,21 @@
+meta { name: 22) DeleteCuota - Id inexistente  type: http  seq: 22 }
+
+delete { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa  auth: inherit }
+
+headers { Accept: application/json }
+
+tests { test('Status 404', () => { expect([404]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Eliminar cuota con id inexistente
+  **Endpoint:** `DELETE /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Recurso no encontrado al eliminar.
+  **Respuesta esperada:** 404 Not Found.
+  **Estructura body (entrada):** `N/A`
+  **Estructura body (salida):** `{message:"string"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

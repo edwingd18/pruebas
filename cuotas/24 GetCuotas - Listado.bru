@@ -1,0 +1,24 @@
+meta { name: 24) GetCuotas - Listado  type: http  seq: 24 }
+
+get { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  auth: inherit }
+
+headers { Accept: application/json }
+
+tests {
+  test('Status 200', () => { expect([200]).to.include(res.status); });
+  test('Es arreglo', () => { expect(res.body).to.be.an('array'); });
+}
+
+settings { encodeUrl: true }
+
+docs {
+  ## Listar cuotas
+  **Endpoint:** `GET /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Devuelve listado (posible paginado) de cuotas.
+  **Respuesta esperada:** 200 con arreglo de objetos.
+  **Estructura body (entrada):** `N/A`
+  **Estructura body (salida):** `[{id, nombre, monto, periodicidad, tipoCuota, fechaLimitePago, medioPago, aplicaA}]`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

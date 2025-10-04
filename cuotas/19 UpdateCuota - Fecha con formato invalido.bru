@@ -1,0 +1,22 @@
+meta { name: 19) UpdateCuota - Fecha con formato inválido  type: http  seq: 19 }
+
+put { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/{{idCuota}}  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "fechaLimitePago":"2025/12/31" } }
+
+tests { test('Status 400', () => { expect([400]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Editar cuota con fecha inválida
+  **Endpoint:** `PUT /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza formato de fecha incorrecto.
+  **Respuesta esperada:** 400 Bad Request.
+  **Estructura body (entrada):** `{fechaLimitePago:"2025/12/31"}`
+  **Estructura body (salida):** `{message:"string", field:"fechaLimitePago"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

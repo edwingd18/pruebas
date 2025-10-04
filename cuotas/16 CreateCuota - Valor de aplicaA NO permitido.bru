@@ -1,0 +1,22 @@
+meta { name: 16) CreateCuota - Valor de 'aplicaA' NO permitido  type: http  seq: 16 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota Bad Scope", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Grupo Scout Alfa" } }
+
+tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Valor de 'aplicaA' no permitido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza valores fuera del dominio `{Todos, Rama, Acudientes}`.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{..., aplicaA:"Grupo Scout Alfa"}`
+  **Estructura body (salida):** `{message:"string", field:"aplicaA"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

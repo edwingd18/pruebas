@@ -1,0 +1,22 @@
+meta { name: 14) CreateCuota - Medio de pago tipo inválido (numérico)  type: http  seq: 14 }
+
+post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "nombre":"Cuota MedioPago Num", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago": 123, "aplicaA":"Todos" } }
+
+tests { test('Status 400', () => { expect([400]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Medio de pago con tipo inválido
+  **Endpoint:** `POST /api/v1/finanzas/cuotas`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** Rechaza tipo no string.
+  **Respuesta esperada:** 400 Bad Request.
+  **Estructura body (entrada):** `{..., medioPago:123}`
+  **Estructura body (salida):** `{message:"string", field:"medioPago"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}

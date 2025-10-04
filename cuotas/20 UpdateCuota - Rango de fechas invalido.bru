@@ -1,0 +1,22 @@
+meta { name: 20) UpdateCuota - Rango de fechas inválido  type: http  seq: 20 }
+
+put { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/{{idCuota}}  body: json  auth: inherit }
+headers { Content-Type: application/json  Accept: application/json }
+
+body:json { { "fechaInicio":"2025-12-31", "fechaFin":"2025-01-01" } }
+
+tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
+
+settings { encodeUrl: true }
+
+docs {
+  ## Editar cuota con rango de fechas inválido
+  **Endpoint:** `PUT /api/v1/finanzas/cuotas/{id}`
+  **HU relacionadas:** HU-FIN-1.1
+  **Descripción:** `fechaInicio > fechaFin`.
+  **Respuesta esperada:** 422 Unprocessable Entity.
+  **Estructura body (entrada):** `{fechaInicio, fechaFin}`
+  **Estructura body (salida):** `{message:"string", field:"date_range"}`
+  **Responsable:** Edwin
+  **Última Actualización:** 2025-10-03
+}
