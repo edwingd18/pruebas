@@ -4,7 +4,7 @@ post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: in
 
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"Cuota Bad Period Type", "monto":"150000", "periodicidad": 1, "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+body:json { "nombre":"Cuota Bad Period Type", "monto":"150000", "periodicidad": 1, "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" }
 
 tests {
   test('Status 400', () => { expect([400]).to.include(res.status); });

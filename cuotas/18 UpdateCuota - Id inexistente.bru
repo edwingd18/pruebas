@@ -4,7 +4,7 @@ put { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas/aaaaaaaa-aaaa-aaaa-aaa
 
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { {
+body:json {
   "nombre":"Cuota Mensual Ajustada",
   "monto":"160000",
   "periodicidad":"Mensual",
@@ -12,7 +12,7 @@ body:json { {
   "fechaLimitePago":"2025-12-31",
   "medioPago":"Transferencia",
   "aplicaA":"Todos"
-} }
+}
 
 tests { test('Status 404', () => { expect([404]).to.include(res.status); }); }
 

@@ -3,7 +3,7 @@ meta { name: 14) CreateCuota - Medio de pago tipo inválido (numérico)  type: h
 post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"Cuota MedioPago Num", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago": 123, "aplicaA":"Todos" } }
+body:json { "nombre":"Cuota MedioPago Num", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago": 123, "aplicaA":"Todos" }
 
 tests { test('Status 400', () => { expect([400]).to.include(res.status); }); }
 

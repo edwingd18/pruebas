@@ -3,7 +3,7 @@ meta { name: 10) CreateCuota - Nombre vacío  type: http  seq: 10 }
 post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"   ", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+body:json { "nombre":"   ", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" }
 
 tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
 

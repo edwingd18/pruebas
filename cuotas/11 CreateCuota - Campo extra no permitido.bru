@@ -3,7 +3,7 @@ meta { name: 11) CreateCuota - Campo extra no permitido  type: http  seq: 11 }
 post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"Cuota Extra Field", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos", "extra":"no permitido" } }
+body:json { "nombre":"Cuota Extra Field", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos", "extra":"no permitido" }
 
 tests { test('Status 400', () => { expect([400]).to.include(res.status); }); }
 

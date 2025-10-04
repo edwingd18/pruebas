@@ -3,7 +3,7 @@ meta { name: 28) CreateCuota - Tipo de cuota NO permitido  type: http  seq: 28 }
 post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"Cuota Tipo No Permitido", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Especial", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" } }
+body:json { "nombre":"Cuota Tipo No Permitido", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Especial", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Todos" }
 
 tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
 

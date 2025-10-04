@@ -3,7 +3,7 @@ meta { name: 16) CreateCuota - Valor de 'aplicaA' NO permitido  type: http  seq:
 post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: inherit }
 headers { Content-Type: application/json  Accept: application/json }
 
-body:json { { "nombre":"Cuota Bad Scope", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Grupo Scout Alfa" } }
+body:json { "nombre":"Cuota Bad Scope", "monto":"150000", "periodicidad":"Mensual", "tipoCuota":"Ordinaria", "fechaLimitePago":"2025-12-31", "medioPago":"Transferencia", "aplicaA":"Grupo Scout Alfa" }
 
 tests { test('Status 422', () => { expect([422]).to.include(res.status); }); }
 

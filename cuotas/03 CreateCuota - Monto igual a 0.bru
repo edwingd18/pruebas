@@ -9,15 +9,13 @@ post { url: {{baseUrl}}/api/{{apiVersion}}/finanzas/cuotas  body: json  auth: in
 headers { Content-Type: application/json  Accept: application/json }
 
 body:json {
-  {
-    "nombre": "Test Monto Cero",
-    "monto": "0",
-    "periodicidad": "Mensual",
-    "tipoCuota": "Ordinaria",
-    "fechaLimitePago": "2025-12-31",
-    "medioPago": "Transferencia",
-    "aplicaA": "Todos"
-  }
+  "nombre": "Test Monto Cero",
+  "monto": "0",
+  "periodicidad": "Mensual",
+  "tipoCuota": "Ordinaria",
+  "fechaLimitePago": "2025-12-31",
+  "medioPago": "Transferencia",
+  "aplicaA": "Todos"
 }
 
 tests {
